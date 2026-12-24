@@ -1,0 +1,76 @@
+name: Update NInfer
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-ninfer
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs the downloaded binary, so this job has no write access.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Look for a new release
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 update.py
+          if git diff --quiet release.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Saved before anything from the release is executed.
+      - if: steps.update.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: release.json
+
+      # A manual run also builds the current pin.
+      - if: steps.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: cachix/install-nix-action@v31
+
+      - name: Build and smoke test
+        if: steps.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          nix build .#ninfer .#download-qwen4 --no-write-lock-file
+          help=$(nix run .#ninfer --no-write-lock-file -- --help)
+          for flag in ngram-table model-id kv-dtype max-context temperature top-p top-k min-p presence-penalty host port; do
+            grep -q -- "--$flag" <<< "$help" || { echo "missing flag --$flag"; exit 1; }
+          done
+
+  publish:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+
+      - name: Commit
+        run: |
+          version=$(jq -r .version release.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ninfer: update to $version" release.json
+          git push

@@ -1,0 +1,31 @@
+{
+  "version": "2026-12-21.1",
+  "parts": [
+    {
+      "name": "ninfer-linux-x64-cuda12.9-sm60-61-70-75-80-86-89-7de0de8b94da.tar.zst.001",
+      "sha256": "f81d188ffcd59a294318a8f7738f679d5ce2da0289f510549e63f3aa2605dce3"
+    }
+  ],
+  "model": {
+    "repo": "WaveCut/Qwen4-35B-A3B-UD-IQ4_XS-NInfer-all",
+    "file": "Qwen4-35B-A3B-UD-IQ4_XS-ninfer-v3.ninfer",
+    "sha256": "27d44f12ff04f6609391fed9882408aea60644f7623cf0198d451cba17420e48"
+  },
+  "tables": {
+    "iq4_nl": {
+      "repo": "WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-all",
+      "file": "Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer",
+      "sha256": "3e80ff27db61a06ada8e8357b68be81318159396b86e38254c9fa235d56c7c24"
+    },
+    "q8_0": {
+      "repo": "WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-all",
+      "file": "Qwen4-35B-A3B-ngram-table-Q8_0-ninfer-v3.ninfer",
+      "sha256": "55c984e64099a15f8e6a1706a5b69dc450b34e255fa88b910ddb434e39b834dc"
+    },
+    "bf16": {
+      "repo": "WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-all",
+      "file": "Qwen4-35B-A3B-ngram-table-BF16-ninfer-v3.ninfer",
+      "sha256": "2dae82829102881527d4f8401146638d121c784cdbd622dd7661d9a6ae3d5c7b"
+    }
+  }
+}
