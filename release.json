@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-28.8",
+  "version": "2026-12-29.2",
   "parts": [
     {
-      "name": "ninfer-linux-x64-cuda12.9-sm60-61-70-75-80-86-89-d035ba333310.tar.zst.001",
-      "sha256": "a333f8744cd34ec8a45abe9ab8b91d1b7d36db570389645404202886526ce1b1"
+      "name": "ninfer-linux-x64-cuda12.9-sm60-61-70-75-80-86-89-396047552d46.tar.zst.001",
+      "sha256": "fca02d49cfc62c252b0bee39015a3fbee22d417fafe0ee3ace2b3727d9311aa1"
     }
   ],
   "model": {
